@@ -1,0 +1,634 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .scrollbar::-webkit-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ------------nav & hero--------------- -->
+    <section class="bg-cover bg-center w-full sm:h-screen min-h-screen flex flex-col justify-between pb-10 mb-10"
+        style="background-image: url(asset/bg-image.avif); background-position: center;">
+        <nav
+            class="flex justify-between items-center w-full max-w-7xl mx-auto bg-white px-2 sm:px-4 md:px-6 py-2 rounded-2xl fixed top-4 left-1/2 -translate-x-1/2 z-10 shadow-2xl">
+            <div class="text-2xl font-bold">
+                <p class="text-red-600">Swift<span class="text-blue-600">Rooter</span></p>
+            </div>
+            <ul id="main-menu"
+                class="flex flex-col lg:flex-row gap-5 text-md font-medium text-gray-700 absolute top-12 left-0 right-0 mx-auto bg-white lg:static lg:bg-transparent w-full lg:w-auto p-8 rounded-b-2xl shadow-2xl lg:shadow-none lg:p-0 lg:rounded-none hidden lg:flex">
+                <li><a href="" class="hover:text-blue-500">Home</a></li>
+                <li><a href="" class="hover:text-blue-500">Services</a></li>
+                <li><a href="" class="hover:text-blue-500">About Us</a></li>
+                <li><a href="" class="hover:text-blue-500">Contact Us</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <div id="hamburger-icon" class="lg:hidden text-3xl cursor-pointer">
+                    <span id="metaMenu">&#9776;</span>
+                </div>
+                <button
+                    class="flex items-center gap-2 bg-blue-500 text-white rounded-lg px-4 py-2 font-bold text-lg cursor-pointer hover:bg-blue-700 transition-all duration-300 ease-in-out">
+                    <img src="" class="w-6 h-6 hidden lg:block">
+                    <span class="hidden lg:block">Get Template</span>
+                </button>
+            </div>
+        </nav>
+        <div class="flex flex-col gap-10 justify-between items-center flex-1 pt-32 px-3 sm:px-6 md:px-10">
+            <div class="flex flex-col gap-4 w-full max-w-3xl text-center">
+                <div class="xl:text-5xl lg:text-5xl md:text-4xl text-3xl font-medium">
+                    <p class="text-red-600">Swift<span class="text-blue-500">Rooter</span></p>
+                    <span>- Fast & Reliable Plumbing Services</span>
+                </div>
+                <div class="xl:text-xl font-medium text-gray-600">
+                    <p>
+                        Your trusted partner for fast, reliable, and professional plumbing and rooter services. Whether
+                        it's a clogged drain, emergency plumbing, or a full pipe replacement, SwiftRooter has you
+                        covered 24/7.
+                    </p>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                    <div class="flex">
+                        <img src="asset/herologo.jpg" class="w-auto h-16 rounded-full object-cover">
+                    </div>
+                    <div class="flex flex-col items-start">
+                        <div class="lg:text-2xl md:text-xl text-lg font-medium text-gray-700">
+                            <span class="text-blue-500">16k+</span>
+                            <span>Membership</span>
+                        </div>
+                        <div class="text-lg font-medium text-gray-600">
+                            Enjoy your facilities
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full max-w-4xl bg-white px-3 sm:px-6 md:px-10 py-4 rounded-2xl shadow-lg">
+                <form class="flex flex-col gap-4 w-full">
+                    <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label for="name1" class="text-sm font-medium">Name</label>
+                            <input id="name1" type="text"
+                                class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                                placeholder="Jane Smith">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="email" class="text-sm font-medium">Email</label>
+                            <input id="email" type="email"
+                                class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                                placeholder="jane@email.com">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="phone" class="text-sm font-medium">Phone</label>
+                            <input id="phone" type="tel"
+                                class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                                placeholder="+1 234 567 890">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="service" class="text-sm font-medium">Service</label>
+                            <input id="service" type="text"
+                                class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                                placeholder="Plumbing Service">
+                        </div>
+                        <div class="flex flex-col justify-end">
+                            <button type="submit"
+                                class="bg-black p-2 text-white rounded-lg text-sm font-medium w-full cursor-pointer hover:bg-blue-700   transition">Request
+                                A Call</button>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-600 font-dark text-center">
+                        By submitting your contact details, you agree to receive automated SMS/MMS messages from
+                        SwiftRooter Plumbing. Message & data rates may apply.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.getElementById('hamburger-icon').onclick = function () {
+            const menu = document.getElementById('main-menu');
+            menu.classList.toggle('hidden');
+        };
+    </script>
+
+
+    <!-- ------------services--------------- -->
+    <section class="max-w-6xl mx-auto px-5 mx-auto pt-20">
+        <div class="">
+            <div>
+                <p class="bg-gray-100 border font-semibold border-gray-100 rounded-full w-20 p-1 text-center">Services
+                </p>
+            </div>
+            <div>
+                <div class="flex lg:flex-row flex-col lg:justify-between lg:items-center pt-3 ">
+                    <h1 class="font-bold text-3xl">Our Services</h1>
+                    <div class="flex border w-fit border-gray-200 bg-gray-200 rounded-xl p-2 mt-3 lg:mt-0">
+                        <button
+                            class="bg-black border border-black rounded-lg text-white p-1 hover:cursor-pointer">Residential</button>
+                        <button class="text-black p-1 hover:cursor-pointer">Commercial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-4  pt-5 mx-auto">
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg md:text-md">24/7 Emergency Plumbing</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service1.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Drain Cleaning</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service2.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Water Heaters</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service3.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Bathroom & Kitchen</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service4.png" class="mx-auto py-5">
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-4 pt-5  mx-auto">
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">24/7 Emergency Plumbing</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service5.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Drain Cleaning</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service6.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Water Heaters</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service7.png" class="mx-auto py-5">
+                </div>
+                <div
+                    class="p-2 flex flex-col items-center lg:block bg-gray-100 border rounded-2xl border-gray-100 transition-transform duration-300 hover:scale-105">
+                    <h1 class="font-bold text-lg">Bathroom & Kitchen</h1>
+                    <p class="pt-2">quick response for leaks,burst pipes, and urgent plumbing issues.</p>
+                    <img src="asset/service8.png" class="mx-auto py-5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- -------------choose------------- -->
+    <section class="max-w-6xl px-5 flex flex-col lg:flex-row space-y-10 w-full mx-auto pt-20">
+        <div>
+            <p class="bg-gray-100 border font-semibold p-1 border-gray-100 rounded-full w-30 text-center ">Why Choose
+            </p>
+            <p class="font-bold text-4xl pt-4">Why Choose SwiftRooter</p>
+            <p class="pt-4">Reliable, fast, and professional plumbing solutions with 24/7 availability, upfront pricing,
+                and expert service for homes and businesses.</p>
+            <img src="asset/ChooseImage.png" class="pt-5">
+        </div>
+
+        <div class="h-screen overflow-y-auto scrollbar lg:pl-5">
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon1.png">
+                    <h1>Fast Response Time</h1>
+                </div>
+                <div class="pt-3">
+                    <p>We understand that plumbing emergencies can't wait. Our team is available 24/7 to ensure that
+                        your issues are resolved quickly, minimizing damage and inconvenience.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon2.png">
+                    <h1>Certified & Experienced Plumbers</h1>
+                </div>
+                <div class="pt-3">
+                    <p>Our team consists of licensed and highly trained professionals who use the latest techniques and
+                        technology to get the job done right.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon3.png">
+                    <h1>Upfront pricing</h1>
+                </div>
+                <div class="pt-3">
+                    <p>No hidden costs or surprise fees. We believe in honest, transparent pricing, so you know exactly
+                        what to expect before any work begins.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon4.png">
+                    <h1>Satisfaction guaranteed</h1>
+                </div>
+                <div class="pt-3">
+                    <p>our satisfaction is our priority. We stand by our work and ensure high-quality service. If you’re
+                        not happy, we’ll make it right.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon5.png">
+                    <h1>Eco-Friendly solutions</h1>
+                </div>
+                <div class="pt-3">
+                    <p>We offer sustainable and energy-efficient plumbing solutions that help conserve water and reduce
+                        energy consumption while lowering your bills.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon7.png">
+                    <h1>Fully Equipped & Prepared</h1>
+                </div>
+                <div class="pt-3">
+                    <p>Our plumbers arrive with the latest tools and equipment, ready to diagnose and fix plumbing
+                        issues quickly and efficiently.</p>
+                </div>
+            </div>
+            <div
+                class="bg-gray-100 border border-gray-100 rounded-2xl p-2 my-3 transition duration-100 ease-in-out hover:shadow-lg hover:scale-[1.01]">
+                <div class="flex items-center gap-2 font-bold text-xl">
+                    <img src="asset/icon1.png">
+                    <h1>Fast Response Time</h1>
+                </div>
+                <div class="pt-3">
+                    <p>We understand that plumbing emergencies can't wait. Our team is available 24/7 to ensure that
+                        your issues are resolved quickly, minimizing damage and inconvenience.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- -----------steps------------- -->
+    <section class=" max-w-6xl mx-auto px-5 pt-20">
+        <div class="text-center md:w-lg mx-auto">
+            <p class="bg-gray-100 border font-semibold border-gray-100 rounded-full w-24 p-1 text-center mx-auto">Steps
+            </p>
+            <p class="font-bold md:text-4xl text-3xl p-2">Book your service in 3 easy steps</p>
+            <p class="text-xl pt-2">"Easy Steps to Get Started" section simplifies the process of booking and receiving
+                plumbing services.</p>
+        </div>
+
+        <div class="flex md:flex-row flex-col pt-20 text-center md:gap-x-2 lg:gap-x-2">
+            <div>
+                <img src="asset/setps1.png" class="mx-auto">
+                <p class="font-bold text-lg md:text-xl pt-1">1. Choose Plumbing Service</p>
+                <p class="pt-1">Browse our range of plumbing services tailored to address various issues in your home or
+                    business.
+                    Select the service that fits your needs.</p>
+            </div>
+            <div class="pt-5 md:pt-0">
+                <img src="asset/setps2.png" class="mx-auto">
+                <p class="font-bold text-lg md:text-xl pt-1">2. Quickly Schedule Service</p>
+                <p class="pt-1">Use our online booking system or call our hotline to schedule an appointment at a
+                    convenient time
+                    that works best for you.</p>
+            </div>
+            <div class="pt-5 md:pt-0">
+                <img src="asset/setps3.png" class="mx-auto">
+                <p class="font-bold text-lg md:text-xl pt-1">3. Job Completion Satisfaction</p>
+                <p class="pt-1">Our professional plumber will complete the job efficiently. Once satisfied, we will
+                    clean up the work
+                    area and ensure quality service.</p>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="flex lg:flex-row flex-col justify-between items-center lg:max-w-6xl px-5 py-10 mx-auto mt-20 bg-blue-500 border-blue-500 rounded-2xl">
+        <div class="w-full lg:w-1/2 mb-6 lg:mb-0">
+        <div class="flex flex-col md:flex-row items-center gap-4">
+            <img src="asset/trust.png" >
+            <h1 class="font-bold text-3xl md:text-3xl lg:text-4xl text-white text-center md:text-left">
+                Trusted plumbing services with care.
+            </h1>
+        </div>
+        <p class="font-semibold text-white pt-4 text-center md:text-left">
+            Our commitment to building trust and treating customers like family is what sets us apart.
+        </p>
+        <p class="pt-4 text-white text-center md:text-left">
+            We believe in delivering more than just expert plumbing services — we strive to provide a personalized
+            experience for every customer. From the moment you contact us, our friendly team is dedicated to understanding your specific needs.
+        </p>
+    </div>
+
+        <div
+            class="w-full lg:w-1/2 flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 md:pt-2 lg:pt-0">
+            <div>
+                <img src="asset/setpsimg.png" class="w-40 sm:w-44 md:w-48">
+            </div>
+            <div class="flex flex-col gap-4">
+                <img src="asset/setpsimg2.png" class="w-40 sm:w-44 md:w-48">
+                <img src="asset/setpsimg3.png" class="w-40 sm:w-44 md:w-48">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- -------------testimonials------------- -->
+    <section class="max-w-6xl mx-auto px-5  pt-20 ">
+        <div class="md:w-xl mx-auto">
+            <p class="bg-gray-100 border font-semibold border-gray-100 rounded-full w-40 p-1 text-center mx-auto">Our
+                Testimonials</p>
+            <p class="font-bold text-xl md:text-4xl text-center pt-2">What They Say About Our<br>Service</p>
+            <p class="md:text-xl text-lg text-center pt-2">Trusted by homeowners and businesses, we take pride in
+                delivering
+                top-quality plumbing services with exceptional customer satisfaction.</p>
+        </div>
+
+        <div class="flex md:flex-row flex-col pt-10 gap-5">
+            <div class="border border-gray-100 rounded-2xl p-2 md:p-3">
+                <div class="flex gap-2 items-center">
+                    <img src="asset/testimonial1.png">
+                    <div>
+                        <p class="font-semibold text-xl">Mike R</p>
+                        <p class="font-sm">March 5, 2024</p>
+                    </div>
+                </div>
+                <img src="asset/rating1.png" class="pt-3">
+                <p class="pt-3">SwiftRooter responded quickly and fixed my burst pipe in no time! Highly recommend their
+                    service!</p>
+            </div>
+            <div class="border border-gray-100 rounded-2xl p-2 md:p-3">
+                <div class="flex gap-2 items-center">
+                    <img src="asset/testimonial2.png">
+                    <div>
+                        <p class="font-semibold text-xl">Lisa T</p>
+                        <p class="font-sm">February 20, 2024</p>
+                    </div>
+                </div>
+                <img src="asset/rating1.png" class="pt-3">
+                <p class="pt-3">Excellent drain cleaning service! The plumber was professional, and now everything works
+                    perfectly.</p>
+            </div>
+            <div class="border border-gray-100 rounded-2xl p-2 md:p-3">
+                <div class="flex gap-2 items-center">
+                    <img src="asset/testimonial3.png">
+                    <div>
+                        <p class="font-semibold text-xl">Robert G</p>
+                        <p class="font-sm">January 28, 2024</p>
+                    </div>
+                </div>
+                <img src="asset/rating1.png" class="pt-3">
+                <p class="pt-3">Very professional and affordable. They fixed my water heater, and now I have hot water
+                    again!</p>
+            </div>
+        </div>
+
+        <div class="flex md:flex-row flex-col justify-between pt-20">
+            <div class="md:w-2/5">
+                <p class="bg-gray-100 border font-semibold p-1 border-gray-100 rounded-full w-50 text-center">Questions
+                    & Answers</p>
+                <h1 class="font-bold text-4xl pt-2">Frequently Asked <br>Questions</h1>
+                <img src="asset/testimage.png" class="pt-3">
+            </div>
+
+            <div class="md:w-3/5 md:pl-5 pt-3 md:pt-2">
+                <div class="bg-blue-100 border border-blue-100 rounded-2xl p-4">
+                    <button class="font-semibold text-md lg:text-lg hover:cursor-pointer">What plumbing services do you
+                        offer?</button>
+                </div>
+                <div class="bg-blue-100 border border-blue-100 rounded-2xl p-4 mt-2">
+                    <button class="font-semibold text-md lg:text-lg hover:cursor-pointer">Do you offer 24/7 emergency
+                        plumbing
+                        services?</button>
+                </div>
+                <div class="bg-blue-100 border border-blue-100 rounded-2xl p-4 mt-2">
+                    <button class="font-semibold text-md lg:text-lg hover:cursor-pointer">How can I schedule a service
+                        appoinment?</button>
+                </div>
+                <div class="bg-blue-100 border border-blue-100 rounded-2xl p-4 mt-2">
+                    <button class="font-semibold text-md lg:text-lg hover:cursor-pointer">How much do your services
+                        cost?</button>
+                </div>
+                <div class="bg-blue-100 border border-blue-100 rounded-2xl p-4 mt-2">
+                    <button class="font-semibold text-md lg:text-lg hover:cursor-pointer">Do you offer warranties on
+                        your plumbing
+                        work?</button>
+                </div>
+                <div class="bg-black text-white border rounded-2xl mt-10">
+                    <p class="text-center pt-5 font-bold text-2xl">Need More Help?</p>
+                    <p class="text-center text-md lg:text-lg pt-5">Contact us for support, inquiries, or
+                        partnerships—we’re happy
+                        to assist!</p>
+                    <div class="pt-5 pb-5 flex justify-center">
+                        <button
+                            class="bg-blue-500 text-white text-center font-bold border border-blue-500 rounded-xl p-2 hover:cursor-pointer hover:bg-blue-700 hover:border-blue-700 transition-all duration-300 ease-in-out">Contact
+                            Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- -------------location--------------- -->
+    <section class="px-5 pt-20 mx-auto">
+        <div class="md:w-xl mx-auto">
+            <p class="bg-gray-100 border border-gray-100 rounded-full w-30 font-semibold p-1 text-center mx-auto">Our
+                Location</p>
+            <h1 class="font-bold md:text-4xl text-3xl pt-2 text-center">Where Does SwiftRooter <br>Operate?</h1>
+            <p class="pt-3 text-center">We proudly serve multiple locations, ensuring prompt and <br>reliable plumbing
+                services near you.</p>
+        </div>
+    </section>
+
+
+    <!-- ------------contact section-------------- -->
+    <section class="pt-20 max-w-6xl mx-auto px-5  flex flex-col md:block">
+        <div>
+            <p class="bg-gray-100 border border-gray-100 rounded-full w-30 font-semibold p-1 text-center mx-auto">
+                Contact Us</p>
+            <p class="font-bold text-5xl text-center pt-4">Contact Us</p>
+        </div>
+
+        <div class="flex md:flex-row flex-col justify-center  pt-20 mx-auto">
+            <div class="md:w-1/2">
+                <p class="font-bold text-xl md:text-2xl">Touch with Us</p>
+                <p class="text-xl pt-2">Reach out to us for inquiries, support, or partnership opportunities. We're here
+                    to
+                    assist you!</p>
+                <div class="pl-0 pr-4 mt-4">
+                    <div class="flex justify-between w-full border border-gray-300 rounded-2xl p-2">
+                        <div class="flex items-center gap-1">
+                            <img src="asset/EmailIcon.png" class="bg-gray-100 border border-gray-300 rounded-xl p-1 w-8 h-8">
+                            <p class="md:font-bold text-sm sm:text-base">hello@swiftrooter.com</p>
+                        </div>
+                        <div class="my-auto">
+                            <button
+                                class="bg-gray-100 border border-gray-300 rounded-xl md:text-lg text-sm p-1 hover:cursor-pointer">Message</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between w-full border border-gray-300 rounded-2xl p-2 mt-2">
+                        <div class="flex items-center gap-1">
+                            <img src="asset/Frame.png" class="bg-gray-100 border border-gray-300 rounded-xl p-1 w-8 h-8">
+                            <p class="md:font-bold text-sm sm:text-base">+1 [303] 873-2983</p>
+                        </div>
+                        <div class="my-auto">
+                            <button
+                                class="bg-gray-100 border border-gray-300 rounded-xl md:text-lg text-sm p-1 hover:cursor-pointer">Call
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between w-full border border-gray-300 rounded-2xl p-2 mt-2">
+                        <div class="flex items-center gap-1">
+                            <img src="asset/calender.png" class="bg-gray-100 border border-gray-300 rounded-xl p-1 w-8 h-8">
+                            <p class="md:font-bold text-sm sm:text-base">Online Appointment</p>
+                        </div>
+                        <div class="my-auto">
+                            <button
+                                class="bg-gray-100 border border-gray-300 rounded-xl md:text-lg text-sm p-1 hover:cursor-pointer">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 pt-5 md:pt-0">
+                <p class="font-bold text-xl md:text-2xl">Send Us a Message</p>
+                <p class="text-xl pt-2">Use our convenient contact form to reach out with questions, feedback, or
+                    collaboration inquiries.</p>
+                <input type="name" name="name" placeholder="Name"
+                    class="border border-gray-300 bg-gray-100 rounded-xl h-8 w-full text-gray-700 pl-2 mt-2">
+                <input type="email" name="email" placeholder="Email"
+                    class="border border-gray-300 bg-gray-100 rounded-xl h-8 w-full text-gray-700 pl-2 mt-2">
+                <textarea placeholder="Message"
+                    class="w-full h-20 mt-2 pl-2 border border-gray-300 bg-gray-100 rounded-xl"></textarea>
+                <button
+                    class="bg-black text-white w-full border rounded-xl mt-2 p-2 font-semibold text-lg hover:cursor-pointer">Submit</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ---------------footer section------------ -->
+    <section class="pt-20 max-w-6xl mx-auto px-5">
+        <div class="flex flex-col md:flex-row  mx-auto gap-8">
+            <!-- -------left side------- -->
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <p class="font-bold text-4xl"><span class="text-red-500">Swift</span><span
+                        class="text-blue-400">Rooter</span></p>
+                <p class="pt-4 text-lg font-dark">Fast, reliable & professional 24/7 plumbing & rooter services.</p>
+            </div>
+
+            <!-- -------right side------- -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:w-1/2">
+                <div>
+                    <h1 class="font-bold text-xl mb-2">Explore</h1>
+                    <div class="flex flex-col gap-2">
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">Home</p>
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">Location</p>
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">Services</p>
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">FAQ</p>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl mb-2">Company</h1>
+                    <div class="flex flex-col gap-2">
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">About Us</p>
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">Contact Us</p>
+                        <p class="hover:text-blue-500 cursor-pointer font-semibold">Privacy Policy</p>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl mb-2">Get in Touch</h1>
+                    <div class="flex gap-2 pt-2 flex-wrap">
+                        <img src="asset/twitter.png"
+                            class="bg-gray-100 border border-gray-100 rounded p-1 hover:cursor-pointer w-8 h-8">
+                        <img src="asset/facebook.png"
+                            class="bg-gray-100 border border-gray-100 rounded p-1 hover:cursor-pointer w-8 h-8">
+                        <img src="asset/instagram.png"
+                            class="bg-gray-100 border border-gray-100 rounded p-1 hover:cursor-pointer w-8 h-8">
+                        <img src="asset/linkedin.png"
+                            class="bg-gray-100 border border-gray-100 rounded p-1 hover:cursor-pointer w-8 h-8">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-20 max-w-6xl mx-auto px-5">
+        <div class="flex flex-col md:flex-row gap-10">
+            <!-- -------left side------- -->
+            <div class="md:w-1/2">
+                <h1 class="font-bold text-4xl md:text-5xl">Get in Touch!</h1>
+                <p class="text-lg font-dark pt-5">Have questions or need assistance? We’re here to help!</p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <input type="email" name="email" placeholder="Your Email Address"
+                        class="border border-gray-300 bg-gray-100 rounded-xl sm:w-96 w-full text-gray-700 p-2">
+                    <button
+                        class="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all duration-300 ease-in-out">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+
+            <!-- -------right side------- -->
+            <div class="md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 md:pt-0">
+                <div>
+                    <h1 class="font-bold text-xl">Address</h1>
+                    <p class="hover:cursor-pointer hover:text-blue-500 text-lg">
+                        1901 Thornridge Cir. Shiloh, Hawaii 81063
+                    </p>
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-xl">Phone</h1>
+                    <p class="hover:cursor-pointer hover:text-blue-500 text-lg">
+                        +1 [303] 873-2983
+                    </p>
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-xl">Address</h1>
+                    <p class="hover:cursor-pointer hover:text-blue-500 text-lg">
+                        1901 Thornridge Cir. Shiloh, Hawaii 81063
+                    </p>
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-xl">Email</h1>
+                    <p class="hover:cursor-pointer hover:text-blue-500 text-lg">
+                        hallo.test@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>
+
+
